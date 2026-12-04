@@ -1,0 +1,52 @@
+# A small app for trying environment builds end to end: PostgreSQL from its
+# official image, seeded in a step that runs it and keeps its data, and a web
+# page rendered from it. The seed step sees the whole repository but is keyed
+# only on db/, so changing the app does not reseed. Workspaces start with the
+# seeded data and the page serving it.
+version: 1
+base: debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+
+env:
+  LANG: C.UTF-8
+  PGHOST: 127.0.0.1
+  PGUSER: postgres
+
+steps:
+  tools:
+    run: |
+      apt-get update
+      apt-get install -y --no-install-recommends postgresql-client busybox curl ca-certificates git jq tree
+      rm -rf /var/lib/apt/lists/*
+
+  app:
+    needs: [tools]
+    run: mkdir -p /opt/demo && cp -r app/. /opt/demo/
+    inputs: [app/**]
+
+  seed:
+    needs: [tools]
+    services: [db]
+    inputs:
+      - path: "**"
+        key: false
+      - db
+    run: |
+      psql -v ON_ERROR_STOP=1 -f db/seed.sql
+      psql -c 'CREATE DATABASE demo_template TEMPLATE demo'
+
+services:
+  db:
+    image: postgres:15-bookworm@sha256:0cb925629e7eb35c77276f3165440d1670c35c2ddbe92b346c579299b75a520f
+    env: {POSTGRES_HOST_AUTH_METHOD: trust}
+    capabilities: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID]
+    data: /var/lib/postgresql/data
+    port: 5432
+    ready: pg_isready -h 127.0.0.1 -U postgres
+
+warm:
+  needs: [app, seed]
+  services: [db]
+  run: /opt/demo/server start
+
+workspace:
+  resources: {cpu: 2, memory: 2Gi}

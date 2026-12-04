@@ -1,0 +1,29 @@
+#!/bin/sh
+# Dev server control. Usage: server start
+#
+# start: run httpd in the background and check the page. Serves
+# /workspace/app/www when the repository is there, else the www next to this
+# script (the app step copies app/ to /opt/demo).
+set -eu
+
+usage() {
+  echo "usage: $0 start" >&2
+  exit 2
+}
+
+start() {
+  here=$(cd "$(dirname "$0")" && pwd)
+  root=/workspace/app/www
+  [ -d "$root/cgi-bin" ] || root=$here/www
+
+  setsid busybox httpd -f -p 127.0.0.1:8080 -h "$root" >/tmp/httpd.log 2>&1 &
+  curl -sS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/cgi-bin/widgets >/tmp/widgets.html \
+    || { echo "warm: curl failed (root=$root)"; cat /tmp/httpd.log; exit 1; }
+  grep '<h1>50000 widgets</h1>' /tmp/widgets.html \
+    || { echo "warm: unexpected page (root=$root)"; cat /tmp/widgets.html; exit 1; }
+}
+
+case "${1:-}" in
+  start) start ;;
+  *) usage ;;
+esac

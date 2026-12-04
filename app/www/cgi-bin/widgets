@@ -1,0 +1,18 @@
+#!/bin/sh
+# A page rendered from the database: how many widgets, and the first few.
+q() { psql -h 127.0.0.1 -U postgres -d demo -tA -c "$1"; }
+count=$(q 'SELECT count(*) FROM widgets') || { printf 'Status: 500\r\nContent-Type: text/plain\r\n\r\nno database\n'; exit 0; }
+first=$(q 'SELECT name FROM widgets ORDER BY id LIMIT 3' | sed 's|.*|    <li>&</li>|')
+printf 'Content-Type: text/html\r\n\r\n'
+cat <<HTML
+<!doctype html>
+<html>
+  <head><title>Widgets</title></head>
+  <body>
+    <h1>$count widgets</h1>
+    <ul>
+$first
+    </ul>
+  </body>
+</html>
+HTML
