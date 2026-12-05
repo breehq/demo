@@ -13,7 +13,3 @@ run against. Its environments are in `.bree/environments/`:
 
 The home repo's `bin/dev smoke` builds `demo` and asks Bree for a task here
 that fetches the page.
-
-## License
-
-[PolyForm Shield 1.0.0](LICENSE.md).
