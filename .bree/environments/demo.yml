@@ -17,6 +17,19 @@ steps:
       apt-get update
       apt-get install -y --no-install-recommends postgresql-client busybox curl ca-certificates git jq tree
       rm -rf /var/lib/apt/lists/*
+      # Debian's apt `yq` is the Python jq wrapper, not mikefarah/yq, so fetch
+      # a pinned release and check it against the release's checksums-bsd.
+      yq_version=v4.44.3
+      yq_arch=$(dpkg --print-architecture)
+      yq_url=https://github.com/mikefarah/yq/releases/download/$yq_version
+      curl -fsSL -o /tmp/yq "$yq_url/yq_linux_$yq_arch"
+      curl -fsSL -o /tmp/yq.sums "$yq_url/checksums-bsd"
+      want=$(sed -n "s/^SHA256 (yq_linux_$yq_arch) = //p" /tmp/yq.sums)
+      test -n "$want"
+      echo "$want  /tmp/yq" | sha256sum -c -
+      install -m 0755 /tmp/yq /usr/local/bin/yq
+      rm -f /tmp/yq /tmp/yq.sums
+      yq --version
 
   app:
     needs: [tools]
