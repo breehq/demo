@@ -15,7 +15,7 @@ steps:
   tools:
     run: |
       apt-get update
-      apt-get install -y --no-install-recommends postgresql-client busybox curl ca-certificates git jq tree
+      apt-get install -y --no-install-recommends postgresql-client busybox curl ca-certificates git jq tree yq
       rm -rf /var/lib/apt/lists/*
 
   app:
