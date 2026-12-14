@@ -13,3 +13,5 @@ run against. Its environments are in `.bree/environments/`:
 
 The home repo's `bin/dev smoke` builds `demo` and asks Bree for a task here
 that fetches the page.
+
+This line was added as a small README demo tweak.
