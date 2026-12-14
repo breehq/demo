@@ -13,3 +13,5 @@ run against. Its environments are in `.bree/environments/`:
 
 The home repo's `bin/dev smoke` builds `demo` and asks Bree for a task here
 that fetches the page.
+
+<!-- pr-review end-to-end check after the credentials fix -->
