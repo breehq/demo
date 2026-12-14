@@ -1,6 +1,6 @@
 # demo
 
-A small app that [Bree](https://github.com/breehq/bree)'s end-to-end tests
+A small demo app that [Bree](https://github.com/breehq/bree)'s end-to-end tests
 run against. Its environments are in `.bree/environments/`:
 
 - **`demo`**: PostgreSQL from its official image, seeded in a cached step
