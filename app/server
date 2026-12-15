@@ -19,7 +19,7 @@ start() {
   setsid busybox httpd -f -p 127.0.0.1:8080 -h "$root" >/tmp/httpd.log 2>&1 &
   curl -sS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/cgi-bin/widgets >/tmp/widgets.html \
     || { echo "warm: curl failed (root=$root)"; cat /tmp/httpd.log; exit 1; }
-  grep '<h1>50000 widgets</h1>' /tmp/widgets.html \
+  grep '<h1>50000 widgets in stock</h1>' /tmp/widgets.html \
     || { echo "warm: unexpected page (root=$root)"; cat /tmp/widgets.html; exit 1; }
 }
 
