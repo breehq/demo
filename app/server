@@ -1,4 +1,5 @@
 #!/bin/sh
+# Starts a local busybox httpd dev server for app/www and verifies the widgets page loads.
 # Dev server control. Usage: server start
 #
 # start: run httpd in the background and check the page. Serves
