@@ -9,7 +9,7 @@ cat <<HTML
 <html>
   <head><title>Widgets</title></head>
   <body>
-    <h1>$count widgets in stock</h1>
+    <h1><span class="count">$count</span> widgets in stock</h1>
     <ul>
 $first
     </ul>
