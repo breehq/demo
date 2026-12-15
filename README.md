@@ -13,3 +13,8 @@ run against. Its environments are in `.bree/environments/`:
 
 The home repo's `bin/dev smoke` builds `demo` and asks Bree for a task here
 that fetches the page.
+
+## About
+
+This repository exists purely as a test fixture, so it is safe to explore and
+change. See `.bree/environments/` for the environment definitions.
