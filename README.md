@@ -13,3 +13,15 @@ run against. Its environments are in `.bree/environments/`:
 
 The home repo's `bin/dev smoke` builds `demo` and asks Bree for a task here
 that fetches the page.
+
+## The `/cgi-bin/widgets` page
+
+- **Served by** BusyBox `httpd` on `127.0.0.1:8080`, started with
+  `app/server start`.
+- **Handled by** the shell CGI script `app/www/cgi-bin/widgets`.
+- **Renders** an inline HTML page with an `<h1>` with the widget count and a
+  `<ul>` of the first 3 widget names.
+- **On failure**: if the count query fails, it returns plain-text
+  `500 no database`.
+- **Data** comes from the PostgreSQL `demo` database (seeded by
+  `db/seed.sql` with 50,000 rows) via `psql`.
